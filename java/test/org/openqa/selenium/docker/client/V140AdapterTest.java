@@ -50,21 +50,27 @@ class V140AdapterTest {
 
     Map<String, Object> adapted = adapter.adaptImageResponse(response);
 
-    assertThat(adapted.get("Size")).isEqualTo(1234567890L);
-    assertThat(adapted.get("VirtualSize")).isEqualTo(1234567890L);
+    assertThat(adapted)
+        .hasSize(3)
+        .containsEntry("Id", "sha256:abc123")
+        .containsEntry("Size", 1234567890L)
+        .containsEntry("VirtualSize", 1234567890L);
   }
 
   @Test
   void shouldKeepExistingSizeField() {
     Map<String, Object> response = new HashMap<>();
     response.put("Id", "sha256:abc123");
-    response.put("Size", 1234567890L);
+    response.put("Size", 1111111111L);
     response.put("VirtualSize", 1234567890L);
 
     Map<String, Object> adapted = adapter.adaptImageResponse(response);
 
-    assertThat(adapted.get("Size")).isEqualTo(1234567890L);
-    assertThat(adapted.get("VirtualSize")).isEqualTo(1234567890L);
+    assertThat(adapted)
+        .hasSize(3)
+        .containsEntry("Id", "sha256:abc123")
+        .containsEntry("Size", 1111111111L)
+        .containsEntry("VirtualSize", 1234567890L);
   }
 
   @Test

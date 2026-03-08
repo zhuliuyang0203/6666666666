@@ -80,9 +80,11 @@ class V148AdapterTest {
 
     Map<String, Object> adapted = adapter.adaptImageResponse(response);
 
-    assertThat(adapted).containsKey("Size");
-    assertThat(adapted).doesNotContainKey("VirtualSize");
-    assertThat(adapted.get("Size")).isEqualTo(123456789L);
+    assertThat(adapted)
+        .hasSize(2)
+        .containsEntry("Id", "sha256:abc123")
+        .containsEntry("Size", 123456789L)
+        .doesNotContainKey("VirtualSize");
   }
 
   @Test
@@ -163,8 +165,7 @@ class V148AdapterTest {
 
     Map<String, Object> adapted = adapter.adaptContainerInspectResponse(response);
 
-    assertThat(adapted).containsKey("ImageManifestDescriptor");
-    assertThat(adapted.get("ImageManifestDescriptor")).isEqualTo(descriptor);
+    assertThat(adapted).containsEntry("ImageManifestDescriptor", descriptor);
   }
 
   @Test
