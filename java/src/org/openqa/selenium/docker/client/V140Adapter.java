@@ -20,6 +20,7 @@ package org.openqa.selenium.docker.client;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Logger;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Adapter for Docker API versions 1.40 through 1.43.
@@ -44,8 +45,9 @@ class V140Adapter implements ApiVersionAdapter {
     this.apiVersion = apiVersion;
   }
 
+  @Nullable
   @Override
-  public Map<String, Object> adaptImageResponse(Map<String, Object> response) {
+  public Map<String, Object> adaptImageResponse(@Nullable Map<String, Object> response) {
     if (response == null) {
       return response;
     }
@@ -62,8 +64,9 @@ class V140Adapter implements ApiVersionAdapter {
     return adapted;
   }
 
+  @Nullable
   @Override
-  public Map<String, Object> adaptContainerCreateRequest(Map<String, Object> request) {
+  public Map<String, Object> adaptContainerCreateRequest(@Nullable Map<String, Object> request) {
     if (request == null) {
       return request;
     }
@@ -92,8 +95,9 @@ class V140Adapter implements ApiVersionAdapter {
     return adapted;
   }
 
+  @Nullable
   @Override
-  public Map<String, Object> adaptContainerInspectResponse(Map<String, Object> response) {
+  public Map<String, Object> adaptContainerInspectResponse(@Nullable Map<String, Object> response) {
     if (response == null) {
       return response;
     }

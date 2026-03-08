@@ -18,6 +18,7 @@
 package org.openqa.selenium.docker.client;
 
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Adapter interface for handling API version-specific differences in Docker Engine API.
@@ -46,7 +47,7 @@ interface ApiVersionAdapter {
    * @param response The raw image response from Docker API
    * @return Adapted response with normalized field names
    */
-  Map<String, Object> adaptImageResponse(Map<String, Object> response);
+  @Nullable Map<String, Object> adaptImageResponse(Map<String, Object> response);
 
   /**
    * Adapts a container creation request to match the target API version's expectations.
@@ -57,7 +58,7 @@ interface ApiVersionAdapter {
    * @param request The container creation request
    * @return Adapted request compatible with the target API version
    */
-  Map<String, Object> adaptContainerCreateRequest(Map<String, Object> request);
+  @Nullable Map<String, Object> adaptContainerCreateRequest(@Nullable Map<String, Object> request);
 
   /**
    * Adapts a container inspection response to normalize field names and structure.
@@ -68,7 +69,8 @@ interface ApiVersionAdapter {
    * @param response The raw container inspection response from Docker API
    * @return Adapted response with normalized field names
    */
-  Map<String, Object> adaptContainerInspectResponse(Map<String, Object> response);
+  @Nullable Map<String, Object> adaptContainerInspectResponse(
+      @Nullable Map<String, Object> response);
 
   /**
    * Returns whether this API version supports multiple network endpoints in container creation.
